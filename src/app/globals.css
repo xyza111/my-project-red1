@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────
+   RED1 Design System — Clinical Obsidian, Alabaster & Crimson
+   Tailored for the RNW Cosmetics skincare ecosystem.
+   ────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surfaces */
+  --red1-canvas: #f8f6f2;
+  --red1-surface: #ffffff;
+  --red1-surface-muted: #efece6;
+  --red1-surface-linen: #e5e0d8;
+  --red1-obsidian: #191816;
+
+  /* Inks */
+  --red1-ink: #141311;
+  --red1-ink-secondary: #57534d;
+  --red1-ink-muted: #706a62;
+  --red1-ivory: #f4f1ec;
+
+  /* Architectural Borders */
+  --red1-border: #ddd7ce;
+  --red1-border-strong: #c2bab0;
+
+  /* Signature RED1 Lacquer Mark */
+  --red1-crimson: #9e1b24;
+  --red1-crimson-hover: #7e141b;
+  --red1-crimson-soft: #f3e7e8;
+
+  /* Secondary Semantic & Line-Coding Tones (Stage 02 design assumption) */
+  --red1-sage: #3a5a4b;
+  --red1-sage-soft: #e3eae6;
+  --red1-slate: #405a70;
+  --red1-slate-soft: #e2e9ef;
+  --red1-ochre: #735c36;
+  --red1-ochre-soft: #efeae0;
+  --red1-rose: #7e3b42;
+  --red1-rose-soft: #efe3e4;
+
+  /* Motion */
+  --red1-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --red1-duration-fast: 180ms;
+  --red1-duration-base: 360ms;
+  --red1-duration-slow: 640ms;
+}
+
+@theme inline {
+  /* Color Utilities */
+  --color-canvas: var(--red1-canvas);
+  --color-surface: var(--red1-surface);
+  --color-surface-muted: var(--red1-surface-muted);
+  --color-linen: var(--red1-surface-linen);
+  --color-obsidian: var(--red1-obsidian);
+
+  --color-ink: var(--red1-ink);
+  --color-ink-secondary: var(--red1-ink-secondary);
+  --color-ink-muted: var(--red1-ink-muted);
+  --color-ivory: var(--red1-ivory);
+
+  --color-hairline: var(--red1-border);
+  --color-hairline-strong: var(--red1-border-strong);
+
+  --color-crimson: var(--red1-crimson);
+  --color-crimson-hover: var(--red1-crimson-hover);
+  --color-crimson-soft: var(--red1-crimson-soft);
+
+  --color-sage: var(--red1-sage);
+  --color-sage-soft: var(--red1-sage-soft);
+  --color-slate: var(--red1-slate);
+  --color-slate-soft: var(--red1-slate-soft);
+  --color-ochre: var(--red1-ochre);
+  --color-ochre-soft: var(--red1-ochre-soft);
+  --color-rose: var(--red1-rose);
+  --color-rose-soft: var(--red1-rose-soft);
+
+  /* Typography */
+  --font-display: var(--font-cormorant-garamond), Georgia, serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Refined Shadows (low-chroma, natural studio lighting) */
+  --shadow-subtle: 0 1px 2px rgba(20, 19, 17, 0.04);
+  --shadow-card: 0 12px 32px -12px rgba(20, 19, 17, 0.08);
+  --shadow-pedestal: 0 28px 60px -24px rgba(20, 19, 17, 0.16);
+
+  /* Radii */
+  --radius-hairline: 2px;
+  --radius-card: 4px;
+
+  /* Layout Rhythm */
+  --spacing-container: 84rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--red1-canvas);
+    color: var(--red1-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--red1-canvas);
+    color: var(--red1-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--red1-crimson-soft);
+    color: var(--red1-ink);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--red1-crimson);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: var(--font-display);
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  .tabular-specs {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
